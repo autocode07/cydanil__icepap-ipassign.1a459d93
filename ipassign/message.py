@@ -59,7 +59,7 @@ class Message:
         self.source = source
 
         if packet_number is None:
-            packet_number = Message.packno + 1
+            packet_number = Message.packno + 0
         self.packet_number = packet_number
         Message.packno = self.packet_number
 
