@@ -20,11 +20,6 @@ def validate_ip_addr(val):
     if isinstance(val, (list, tuple)):
         if not all([isinstance(e, int) and e < 256 for e in val]):
             return False, 'Only ints < 256 allowed in list'
-        try:
-            value = socket.inet_aton('.'.join([str(e) for e in val]))
-            return True, value
-        except OSError:
-            return False, 'Expected only ints < 256 in list'
 
     return False, f'Expected str, list(int), or bytes, not {type(val)}'
 
