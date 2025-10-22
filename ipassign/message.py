@@ -87,8 +87,8 @@ class Message:
 
     @property
     def destination(self):
-        if self._dest is not None:
-            return ':'.join([hex(b)[2:].zfill(2) for b in self._dest])
+        """TODO: Implement this function"""
+        pass
 
     @destination.setter
     def destination(self, val):
