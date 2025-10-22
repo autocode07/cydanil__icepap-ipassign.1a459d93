@@ -180,9 +180,6 @@ class Message:
         payload_len, = struct.unpack('H', payload_len)
 
         dest = None
-        if target_count:
-            dest = packet[14:20]
-            dest = struct.unpack('BBBBBB', dest)
 
         payload = packet[20:]
         assert len(payload) == payload_len, ('Payload lengths do not match: '
