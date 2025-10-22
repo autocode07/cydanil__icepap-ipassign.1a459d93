@@ -76,7 +76,8 @@ class Message:
 
     @property
     def source(self):
-        return ':'.join([hex(b)[2:].zfill(2) for b in self._source])
+        """TODO: Implement this function"""
+        return self._source
 
     @source.setter
     def source(self, val):
