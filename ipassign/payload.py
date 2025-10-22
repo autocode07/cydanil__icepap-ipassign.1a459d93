@@ -76,13 +76,6 @@ class Configuration:
     def ip(self):
         return socket.inet_ntoa(self._ip)
 
-    @ip.setter
-    def ip(self, val):
-        ok, val = validate_ip_addr(val)
-        if not ok:
-            raise ValueError(val)
-        self._ip = val
-
     @property
     def bc(self):
         return socket.inet_ntoa(self._bc)
@@ -197,14 +190,6 @@ class Configuration:
     [flags]       ={flags}
     [hostname]    = {self.hostname}"""
         return ret
-
-    def __repr__(self):
-        return f'Payload.from_bytes("{self.to_bytes()}")'
-
-    def __eq__(self, other):
-        if isinstance(other, Configuration):
-            other = other.to_bytes()
-        return self.to_bytes() == other
 
     def __len__(self):
         return len(self.to_bytes())
